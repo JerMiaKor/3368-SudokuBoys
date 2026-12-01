@@ -285,11 +285,7 @@ runTests(easy1, True, True, False, False)
 runTests(medium1, True, False, True, False)
 runTests(hard1, True, True, True, True)
 
-"""MATCHING MY ANALYSIS PAPER FOR TEST 
-
-
-
-
+""" LOOP
 for i in range(100):
     print('\n')
     runTests(sudokuGen('hard'), True, True, True, True) #just change name to corresponding board
