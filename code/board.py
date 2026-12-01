@@ -97,7 +97,7 @@ def clueCounting(solved, boardHints):
     return puzzleMap
 
 #Generate the sudoku puzzle based on difficulty
-def sudokuGen(difficulty = "medium", showSol = False):
+def sudokuGen(difficulty = "medium"):
     comparator = difficulty.strip().lower()
     if comparator not in difficultyTypes:
         raise ValueError(
@@ -106,18 +106,22 @@ def sudokuGen(difficulty = "medium", showSol = False):
 
     solved = backtrack([[0 for _ in range(9)] for _ in range(9)])
     puzzleMap = clueCounting(solved, difficultyTypes[comparator])
-    if showSol:
-        return puzzleMap, solved
-
     return puzzleMap
 
-"""EXAMPLE USAGE
-hardboard = sudokuGen("hard", False)
-for row in easy:
+def showSolved(): #Forced split in function, running on the design of my code did not allow for a double return
+    solved = backtrack([[0 for _ in range(9)] for _ in range(9)])
+    print("\n\nSolved board:\n")
+    for row in solved:
+        print(row)
+    return solved
+
+#EXAMPLE USAGE
+hardboard = sudokuGen("hard")
+for row in hardboard:
     print(row)
-    
-Example with finished board
-mediumboard = sudokuGen("medium", True)
-for row in easy:
+
+print("\n\nHard board:\n")
+#Example with finished
+mediumboard = sudokuGen("medium")
+for row in mediumboard:
     print(row)
-"""
