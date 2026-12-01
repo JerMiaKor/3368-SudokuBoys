@@ -89,7 +89,7 @@ def clueCounting(solved, boardHints):
 
         """If the puzzle still is able to have one solution, you can keep
         this variable"""
-        if solNum([row[:] for row in puzzleMap], solCount=1) == 1:
+        if solNum([row[:] for row in puzzleMap], solCount=2) == 1:
             hintsBuild -= 1
         else:
             puzzleMap[rowN][colN] = secondary
@@ -105,7 +105,7 @@ def sudokuGen(difficulty = "medium"):
         ) #Associate difficulty with the difficulties in 'difficultyTypes' (easy, medium, hard)
 
     solved = backtrack([[0 for _ in range(9)] for _ in range(9)])
-    puzzleMap = clueCounting(solved, difficultyTypes[comparator])
+    puzzleMap = clueCounting(solved, difficultyTypes[comparator]) 
     return puzzleMap
 
 def showSolved(): #Forced split in function, running on the design of my code did not allow for a double return
@@ -114,7 +114,7 @@ def showSolved(): #Forced split in function, running on the design of my code di
     for row in solved:
         print(row)
     return solved
-
+"""
 #EXAMPLE USAGE
 hardboard = sudokuGen("hard")
 for row in hardboard:
@@ -125,3 +125,4 @@ print("\n\nHard board:\n")
 mediumboard = sudokuGen("medium")
 for row in mediumboard:
     print(row)
+"""
